@@ -1,0 +1,31 @@
+# One place for every setting. Freeze this after the Dec 17 pilot and
+# never change models or prompts mid-experiment.
+
+ollama:
+  host: http://localhost:11434
+  timeout_s: 180
+  max_image_side: 768     # images are shrunk to this before sending (saves VRAM and time)
+  num_ctx: 8192
+
+models:
+  # MAIN SET (reported results): run on Kaggle 2xT4 (free) or the college A5000.
+  # The same tag must be used on every machine.
+  vision: qwen3-vl:8b-instruct-q8_0
+  b1: qwen3-vl:8b-instruct-q8_0
+  # Added in later weeks:
+  # second_opinion: gemma3:12b
+  # text_agents: qwen3:8b
+  # Laptop only, for quick code checks (never for reported numbers): qwen3-vl:4b-instruct
+
+vision:
+  n_samples: 3            # repeated samples -> probabilities
+  temperature: 0.7
+
+data:
+  config: MMMT_Direct     # MMMT_Decomp has the same cases plus known/missing goal
+  split: dev              # pilot on dev; touch test only at the very end
+  limit: 50               # pilot size
+
+paths:
+  signals: signals
+  results: results
