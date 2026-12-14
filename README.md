@@ -18,6 +18,7 @@ scripts/
   02_run_pilot.py       run vision agent + B1 on the pilot cases (resumable)
   03_analyse_pilot.py   AUROC per signal, B1 accuracy, GO / NOT YET
 tests/test_offline.py   runs without GPU, model or dataset
+notebooks/kaggle_pilot.ipynb  the pilot on Kaggle's free GPUs, start to finish
 config.yaml             every setting in one place
 ```
 
@@ -55,7 +56,9 @@ python scripts\02_run_pilot.py --mock --limit 20        :: dry run with fake rep
 python scripts\03_analyse_pilot.py --mock               :: checks the analysis runs
 ```
 
-Then on the GPU machine (Kaggle or the A5000), with Ollama running and the model pulled:
+Then on the GPU machine. **On Kaggle:** upload `notebooks/kaggle_pilot.ipynb` (File → Import Notebook),
+set Accelerator to GPU T4 x2 and Internet On, and run all cells; it does everything below and gives you
+`pilot_outputs.zip` to download. **On the A5000**, with Ollama running and the model pulled:
 
 ```bash
 python scripts/02_run_pilot.py --limit 10     # real model, smoke test
