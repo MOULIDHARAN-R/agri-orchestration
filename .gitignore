@@ -1,7 +1,8 @@
 .venv/
 __pycache__/
-data/
-signals/
-signals_mock/
-results/
+# leading "/" = only the top-level folder (plain "data/" also hid src/data/)
+/data/
+/signals/
+/signals_mock/
+/results/
 *.pyc
